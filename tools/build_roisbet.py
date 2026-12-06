@@ -141,17 +141,30 @@ def fmt(n, lang):
     return f"{n:,}".replace(",", " " if lang == "fr" else ",")
 
 
+def webp_size(path):
+    """Largeur et hauteur d'un WebP VP8/VP8L/VP8X, lues dans l'en-tête."""
+    b = path.read_bytes()[:30]
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        v = int.from_bytes(b[21:25], "little")
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
 def cartes_html():
     cartes = sorted(json.loads((ROOT / "tools" / "cartes.json").read_text(encoding="utf-8")), key=lambda c: -c["commits"])
     out = []
     for c in cartes:
         s = c["slug"]
+        w, h = webp_size(ROOT / "assets" / "github" / "pages" / f"{s}.webp")
         le = LABEL_EN[c["label"]]
-        alt_fr = f"{c['label']} : {fmt(c['commits'], 'fr')} commits, n°{c['rank']} des contributeurs"
-        alt_en = f"{le}: {fmt(c['commits'], 'en')} commits, rank #{c['rank']} among contributors"
+        alt_fr = f"Page Contributeurs GitHub, {c['label']} : {fmt(c['commits'], 'fr')} commits, n°{c['rank']} des contributeurs"
+        alt_en = f"GitHub Contributors page, {le}: {fmt(c['commits'], 'en')} commits, rank #{c['rank']} among contributors"
         cap_fr = f"{fmt(c['commits'], 'fr')} commits · n°{c['rank']}"
         cap_en = f"{fmt(c['commits'], 'en')} commits · rank #{c['rank']}"
-        out.append(f'''<figure><a href="assets/github/cartes/{s}.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/github/cartes/{s}.webp"><img src="assets/github/cartes/{s}.png" width="694" height="474" loading="lazy" decoding="async" alt="{E(alt_fr)}" data-en-alt="{E(alt_en)}"></picture></a>'''
+        out.append(f'''<figure><a href="assets/github/pages/{s}.webp" target="_blank" rel="noopener"><img src="assets/github/pages/{s}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt_fr)}" data-en-alt="{E(alt_en)}"></a>'''
                    f'''<figcaption><strong data-en="{E(le)}">{E(c['label'])}</strong><br><span data-en="{E(KIND_EN[c['kind']])}">{E(c['kind'])}</span> · <span data-en="{E(cap_en)}">{E(cap_fr)}</span></figcaption></figure>''')
     return "\n".join(out), len(cartes), sum(c["commits"] for c in cartes), sum(c["rank"] == 1 for c in cartes)
 
