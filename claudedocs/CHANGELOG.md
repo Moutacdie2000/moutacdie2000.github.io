@@ -28,3 +28,24 @@ Correction des donnees de la constante `EXPERIENCE` dans `index.html` (le site e
 ### Notes for next session
 Le meme jeu de faits est propage dans les 6 CV de `portfolio/cv/`. Toute nouvelle mise a jour doit toucher les deux endroits pour rester coherente.
 SkillsOri n'a pas de carte dans la section Projets : les 18 cartes exigent toutes un depot GitHub public (`repo:`), or SkillsOri est un projet client sur GitLab prive. L'ajouter demanderait de rendre le champ `repo` optionnel dans la fonction de rendu.
+
+## [feat/serie-roisbet] 2026-12-06 - Serie "Reconstruire RoisBet" et preuves GitHub
+
+### Why
+Publier sur le portfolio la serie LinkedIn en 21 episodes (avec videos), montrer la trace publique de l'activite GitHub (le code RoisBet est prive) et aligner l'experience RoisBet et le CV telecharge sur les faits verifies.
+
+### How
+Page dediee `roisbet.html` generee par `tools/build_roisbet.py` a partir des fichiers sources de la serie (seul le bloc "Post (a copier tel quel)" est lu). HTML statique et indexable, FR par defaut, bascule EN via attributs `data-en*` (`assets/roisbet/roisbet.js`), meme theme et meme cle `localStorage` que l'accueil. Medias sous `assets/roisbet/` (13 MP4 non re-encodes, affiches WebP + JPEG, 5 PDF, 3 images). Captures GitHub sous `assets/github/` (WebP + PNG).
+
+### What changed (Changelog)
+- Added: `roisbet.html`, `assets/roisbet/*`, `assets/github/*`, `tools/build_roisbet.py`, `tools/roisbet.template.html`, `.gitignore`.
+- Modified: `index.html` + `assets/js/i18n.js` - experience RoisBet (titre "Ingenieur DevOps & Developpeur Full-stack", 12 services + 8 interfaces, EKS deploye par Jordan, plus de "35 microservices" ni HPA) et lien vers la page.
+- Modified: `assets/cv/cv-general.pdf`, `assets/cv/cv-general-en.pdf` - remplaces par les nouveaux CV ATS (memes noms publics).
+- Modified: `sitemap.xml` - ajout de `roisbet.html`.
+
+### Retrocompatibilite
+- [x] Aucun fichier deplace ou supprime ; liens CV inchanges
+- [x] Pas de debordement horizontal a 390 px et 1440 px, FR et EN, aucune erreur console
+
+### Notes for next session
+Les posts sont verbatim (FR) et dates de publication LinkedIn prevues en 2027 pour une partie des episodes : decider s'ils restent visibles avant. Regenerer la page avec `python3 tools/build_roisbet.py <dossier linkedin/roisbet>`.

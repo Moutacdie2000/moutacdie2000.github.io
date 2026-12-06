@@ -133,15 +133,16 @@ window.I18N = {
   // ----- Experience (same order and length as EXPERIENCE in index.html) -----
   experience: [
     {
-      role: "DevOps Consultant & Backend Developer",
+      role: "DevOps Engineer & Full-stack Developer",
       co: "ROISBET",
       date: "Jan. 2026 - Present",
       bullets: [
-        "High-load sports betting & gaming platform: distributed architecture of 35 microservices in production.",
-        "Kubernetes orchestration: rolling deployments with no downtime, autoscaling (HPA), health probes, configuration and secrets.",
-        "AWS infrastructure: service sizing, networking and IAM security (roles, least privilege, environment isolation).",
-        "Back-end services development: APIs, inter-service integrations, real-time processing.",
-        "DevOps industrialization: containerization, CI/CD pipelines, deployments and observability."
+        "Sports betting platform in production, rebuilt as a team since January 2026: 12 back-end services (Node.js / NestJS) and 8 interfaces (back office, till, kiosk, booking codes, TV screen, player site, partner and support areas).",
+        "Production on Amazon EKS (AWS), deployed by me: a single Helm chart for the whole platform, validated on k3d, rolling deployments, health probes, configuration and secrets.",
+        "AWS infrastructure: networking and IAM security (roles, least privilege, environment isolation).",
+        "Back-end services and interfaces development: APIs, inter-service integrations, real-time processing.",
+        "DevOps industrialization: from Docker Compose and Traefik to Kubernetes, GitHub Actions CI/CD pipelines, observability.",
+        "A 21-episode series telling the build: <a style=\"color:var(--teal);font-weight:600\" href=\"roisbet.html\">Rebuilding RoisBet</a> (posts in French)."
       ]
     },
     {
