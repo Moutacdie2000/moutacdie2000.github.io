@@ -22,6 +22,7 @@ window.I18N = {
       skills: "Skills",
       experience: "Experience",
       projects: "Projects",
+      roisbet: "RoisBet",
       education: "Education",
       contact: "Contact me"
     },
@@ -47,11 +48,11 @@ window.I18N = {
       eyebrow: "Profile",
       title: "From cloud provisioning to production",
       p1: "<b>DevOps & Cloud</b> engineer and <b>back-end / full-stack</b> developer, certified <b>AWS Solutions Architect Associate</b>. I design and harden cloud-native platforms, from infrastructure (Terraform, Kubernetes, CI/CD) to code (NestJS, .NET, Python / Django, Odoo).",
-      p2: "Currently <b>DevOps Consultant & Backend Developer at Corextreme Technologies</b>. Open to DevOps, Cloud and back-end engagements.",
+      p2: "Currently <b>DevOps Engineer & Full-stack Developer at RoisBet</b>. Open to DevOps, Cloud and back-end engagements.",
       factLocationLabel: "Location",
       factLocationValue: "Yaoundé, Cameroon · open to remote",
       factRoleLabel: "Current role",
-      factRoleValue: "DevOps Consultant & Backend Dev., Corextreme",
+      factRoleValue: "DevOps Engineer & Full-stack Dev., RoisBet",
       factStackLabel: "Key stack",
       factLangsLabel: "Languages",
       factLangsValue: "French (fluent) · English (technical)"

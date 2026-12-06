@@ -49,3 +49,4 @@ Page dediee `roisbet.html` generee par `tools/build_roisbet.py` a partir des fic
 
 ### Notes for next session
 Les posts sont verbatim (FR) et dates de publication LinkedIn prevues en 2027 pour une partie des episodes : decider s'ils restent visibles avant. Regenerer la page avec `python3 tools/build_roisbet.py <dossier linkedin/roisbet>`.
+- Modified: `index.html`, `assets/js/i18n.js` - "A propos" et "Role actuel" passent de Corextreme a RoisBet (FR/EN) ; lien "RoisBet" ajoute dans la barre de navigation (desktop et menu mobile).
