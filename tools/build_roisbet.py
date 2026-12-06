@@ -123,6 +123,39 @@ def media_html(n, kind, f, title, title_en):
     return f'<figure class="ep-media"><a href="{href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{pic}</a>{cap}</figure>', btn
 
 
+KIND_EN = {"Service": "Service", "Interface": "Interface", "Outillage": "Tooling"}
+LABEL_EN = {
+    "Back-office": "Back office", "Caisse POS": "Point-of-sale till", "Tickets et paris": "Tickets and bets",
+    "Cotes (fournisseurs)": "Odds (providers)", "Portefeuille": "Wallet", "Authentification et droits": "Authentication and permissions",
+    "Site joueur": "Player site", "Poste parieur et codes de réservation": "Bettor station and booking codes",
+    "Promotions et fidélité": "Promotions and loyalty", "Pare-feu des paris": "Betting firewall",
+    "Bibliothèques partagées": "Shared libraries", "Espace partenaires": "Partner area", "Bornes et terminal": "Kiosks and terminal",
+    "Support (service)": "Support (service)", "Contenu": "Content", "Diffusion": "Broadcast", "Audit": "Audit",
+    "Console support": "Support console", "Infrastructure et déploiement": "Infrastructure and deployment",
+    "Écran TV de salle": "In-venue TV screen", "Scripts d’exploitation": "Operations scripts",
+    "Espace de travail de la plateforme": "Platform workspace", "Kiosque": "Kiosk", "Terminal (ancienne version)": "Terminal (legacy version)",
+}
+
+
+def fmt(n, lang):
+    return f"{n:,}".replace(",", " " if lang == "fr" else ",")
+
+
+def cartes_html():
+    cartes = sorted(json.loads((ROOT / "tools" / "cartes.json").read_text(encoding="utf-8")), key=lambda c: -c["commits"])
+    out = []
+    for c in cartes:
+        s = c["slug"]
+        le = LABEL_EN[c["label"]]
+        alt_fr = f"{c['label']} : {fmt(c['commits'], 'fr')} commits, n°{c['rank']} des contributeurs"
+        alt_en = f"{le}: {fmt(c['commits'], 'en')} commits, rank #{c['rank']} among contributors"
+        cap_fr = f"{fmt(c['commits'], 'fr')} commits · n°{c['rank']}"
+        cap_en = f"{fmt(c['commits'], 'en')} commits · rank #{c['rank']}"
+        out.append(f'''<figure><a href="assets/github/cartes/{s}.png" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="assets/github/cartes/{s}.webp"><img src="assets/github/cartes/{s}.png" width="694" height="474" loading="lazy" decoding="async" alt="{E(alt_fr)}" data-en-alt="{E(alt_en)}"></picture></a>'''
+                   f'''<figcaption><strong data-en="{E(le)}">{E(c['label'])}</strong><br><span data-en="{E(KIND_EN[c['kind']])}">{E(c['kind'])}</span> · <span data-en="{E(cap_en)}">{E(cap_fr)}</span></figcaption></figure>''')
+    return "\n".join(out), len(cartes), sum(c["commits"] for c in cartes), sum(c["rank"] == 1 for c in cartes)
+
+
 def build():
     cards, frise, ld = [], [], []
     for n, slug, t, te, kind, f in EPISODES:
@@ -151,6 +184,9 @@ def build():
     ldj = json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Reconstruire RoisBet", "inLanguage": "fr",
                       "url": f"{SITE}/roisbet.html", "author": {"@type": "Person", "name": "Noumabeu Moutacdie Jordan", "url": f"{SITE}/"},
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(ld), "itemListElement": ld}}, ensure_ascii=False)
+    grid, n_dep, n_com, n_one = cartes_html()
+    tpl = (tpl.replace("%%CARTES%%", grid).replace("%%N_DEPOTS%%", str(n_dep))
+           .replace("%%N_COMMITS_FR%%", fmt(n_com, "fr")).replace("%%N_COMMITS_EN%%", fmt(n_com, "en")).replace("%%N_UN%%", str(n_one)))
     out = tpl.replace("%%FRISE%%", "\n".join(frise)).replace("%%EPISODES%%", "\n".join(cards)).replace("%%JSONLD%%", ldj)
     (ROOT / "roisbet.html").write_text(out, encoding="utf-8")
     print("roisbet.html :", len(out.splitlines()), "lignes")

@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "back-office",
+  "label": "Back-office",
+  "kind": "Interface",
+  "commits": 1219,
+  "added": 625759,
+  "deleted": 197424,
+  "rank": 1
+ },
+ {
+  "slug": "caisse-pos",
+  "label": "Caisse POS",
+  "kind": "Interface",
+  "commits": 356,
+  "added": 128053,
+  "deleted": 25012,
+  "rank": 1
+ },
+ {
+  "slug": "tickets-paris",
+  "label": "Tickets et paris",
+  "kind": "Service",
+  "commits": 336,
+  "added": 169217,
+  "deleted": 13034,
+  "rank": 1
+ },
+ {
+  "slug": "cotes",
+  "label": "Cotes (fournisseurs)",
+  "kind": "Service",
+  "commits": 324,
+  "added": 438995,
+  "deleted": 50312,
+  "rank": 3
+ },
+ {
+  "slug": "portefeuille",
+  "label": "Portefeuille",
+  "kind": "Service",
+  "commits": 303,
+  "added": 127711,
+  "deleted": 13548,
+  "rank": 1
+ },
+ {
+  "slug": "authentification",
+  "label": "Authentification et droits",
+  "kind": "Service",
+  "commits": 201,
+  "added": 419980,
+  "deleted": 7002,
+  "rank": 1
+ },
+ {
+  "slug": "site-joueur",
+  "label": "Site joueur",
+  "kind": "Interface",
+  "commits": 196,
+  "added": 61118,
+  "deleted": 12766,
+  "rank": 2
+ },
+ {
+  "slug": "poste-parieur",
+  "label": "Poste parieur et codes de réservation",
+  "kind": "Interface",
+  "commits": 123,
+  "added": 57754,
+  "deleted": 22752,
+  "rank": 1
+ },
+ {
+  "slug": "promotions",
+  "label": "Promotions et fidélité",
+  "kind": "Service",
+  "commits": 71,
+  "added": 37793,
+  "deleted": 13217,
+  "rank": 1
+ },
+ {
+  "slug": "pare-feu",
+  "label": "Pare-feu des paris",
+  "kind": "Service",
+  "commits": 57,
+  "added": 17455,
+  "deleted": 1447,
+  "rank": 2
+ },
+ {
+  "slug": "bibliotheques",
+  "label": "Bibliothèques partagées",
+  "kind": "Outillage",
+  "commits": 49,
+  "added": 8028,
+  "deleted": 358,
+  "rank": 2
+ },
+ {
+  "slug": "espace-partenaires",
+  "label": "Espace partenaires",
+  "kind": "Interface",
+  "commits": 35,
+  "added": 16677,
+  "deleted": 5430,
+  "rank": 1
+ },
+ {
+  "slug": "bornes",
+  "label": "Bornes et terminal",
+  "kind": "Interface",
+  "commits": 35,
+  "added": 5541,
+  "deleted": 1581,
+  "rank": 3
+ },
+ {
+  "slug": "support-service",
+  "label": "Support (service)",
+  "kind": "Service",
+  "commits": 34,
+  "added": 14216,
+  "deleted": 5273,
+  "rank": 2
+ },
+ {
+  "slug": "contenu",
+  "label": "Contenu",
+  "kind": "Service",
+  "commits": 33,
+  "added": 7296,
+  "deleted": 270,
+  "rank": 1
+ },
+ {
+  "slug": "diffusion",
+  "label": "Diffusion",
+  "kind": "Service",
+  "commits": 25,
+  "added": 3622,
+  "deleted": 482,
+  "rank": 1
+ },
+ {
+  "slug": "audit",
+  "label": "Audit",
+  "kind": "Service",
+  "commits": 24,
+  "added": 4397,
+  "deleted": 302,
+  "rank": 1
+ },
+ {
+  "slug": "console-support",
+  "label": "Console support",
+  "kind": "Interface",
+  "commits": 23,
+  "added": 23492,
+  "deleted": 10180,
+  "rank": 2
+ },
+ {
+  "slug": "infrastructure",
+  "label": "Infrastructure et déploiement",
+  "kind": "Outillage",
+  "commits": 18,
+  "added": 1729,
+  "deleted": 207,
+  "rank": 3
+ },
+ {
+  "slug": "ecran-tv",
+  "label": "Écran TV de salle",
+  "kind": "Interface",
+  "commits": 9,
+  "added": 1874,
+  "deleted": 450,
+  "rank": 3
+ },
+ {
+  "slug": "scripts",
+  "label": "Scripts d’exploitation",
+  "kind": "Outillage",
+  "commits": 9,
+  "added": 594,
+  "deleted": 177,
+  "rank": 5
+ },
+ {
+  "slug": "workspace",
+  "label": "Espace de travail de la plateforme",
+  "kind": "Outillage",
+  "commits": 3,
+  "added": 6467,
+  "deleted": 14,
+  "rank": 2
+ },
+ {
+  "slug": "kiosque",
+  "label": "Kiosque",
+  "kind": "Interface",
+  "commits": 2,
+  "added": 48,
+  "deleted": 86,
+  "rank": 4
+ },
+ {
+  "slug": "terminal-ancien",
+  "label": "Terminal (ancienne version)",
+  "kind": "Interface",
+  "commits": 2,
+  "added": 519,
+  "deleted": 62,
+  "rank": 5
+ }
+]
